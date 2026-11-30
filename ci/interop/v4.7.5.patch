@@ -745,6 +745,18 @@ index 6a09400bd..b4327db1a 100644
  if (NOT Acts_FOUND)
    message(STATUS "Did not find Acts, downloading and compiling it here")
    include(FetchContent)
+diff --git a/Tracking/include/Tracking/geo/TrackingGeometry.h b/Tracking/include/Tracking/geo/TrackingGeometry.h
+index 48e5ca78b..8220d7c5b 100644
+--- a/Tracking/include/Tracking/geo/TrackingGeometry.h
++++ b/Tracking/include/Tracking/geo/TrackingGeometry.h
+@@ -33,7 +33,6 @@
+ #include "Framework/Logger.h"
+ #include "G4RunManager.hh"
+ #include "G4UIsession.hh"
+-#include "G4strstreambuf.hh"
+ #include "Tracking/geo/DetectorElement.h"
+ #include "Tracking/geo/GeoUtils.h"
+ namespace tracking::geo {
 diff --git a/Tracking/src/Tracking/geo/TrackingGeometry.cxx b/Tracking/src/Tracking/geo/TrackingGeometry.cxx
 index e20c44543..c473eb18e 100644
 --- a/Tracking/src/Tracking/geo/TrackingGeometry.cxx
