@@ -677,6 +677,18 @@ index 018bd6301..8fd61a1a4 100644
        pman->SetProcessActivation(p, true);
        break;
      }
+diff --git a/Tracking/include/Tracking/geo/TrackingGeometry.h b/Tracking/include/Tracking/geo/TrackingGeometry.h
+index 1beb3ced7..352840b82 100644
+--- a/Tracking/include/Tracking/geo/TrackingGeometry.h
++++ b/Tracking/include/Tracking/geo/TrackingGeometry.h
+@@ -34,7 +34,6 @@
+ #include "Framework/Logger.h"
+ #include "G4RunManager.hh"
+ #include "G4UIsession.hh"
+-#include "G4strstreambuf.hh"
+ #include "Tracking/geo/DetectorElement.h"
+ #include "Tracking/geo/GeoUtils.h"
+ namespace tracking::geo {
 diff --git a/Tracking/src/Tracking/geo/TrackingGeometry.cxx b/Tracking/src/Tracking/geo/TrackingGeometry.cxx
 index 42e3f566e..b678ca808 100644
 --- a/Tracking/src/Tracking/geo/TrackingGeometry.cxx
