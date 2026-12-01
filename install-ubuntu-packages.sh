@@ -5,9 +5,10 @@ set -e
 # arguments.
 #
 # Make sure that the repositories are up to date
-apt-get update
+# retry flaky mirror fetches
+apt-get -o Acquire::Retries=5 update
 
-DEBIAN_FRONTEND=noninteractive apt-get install -y "$@"
+DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=5 install -y "$@"
 
 # Clean up so that running this script doesn't needlessly increase the layer
 # size of the docker image.
