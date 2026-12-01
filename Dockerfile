@@ -381,22 +381,25 @@ LABEL onnx.version=${ONNX_VERSION}
 #    && cmake --build build/Linux/RelWithDebInfo --target install &&\
 #    cd .. && rm -rf src
 # download pre-built binaries for the correct ARCH
+# from NuGet since the GitHub releases are gone
 RUN set -x ;\
     ARCH="$(uname -m)" &&\
     if [ "x86_64" = "$ARCH" ]; then \
       onnx_arch="x64"; \
     elif [ "aarch64" = "$ARCH" ]; then \
-      onnx_arch="aarch64"; \
+      onnx_arch="arm64"; \
     else \
       exit 0; \
     fi &&\
     mkdir -p src &&\
-    release_stub="https://github.com/microsoft/onnxruntime/releases/download" &&\
+    nuget_stub="https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime" &&\
     onnx_version="${ONNX_VERSION}" &&\
-    ${__wget} ${release_stub}/v${onnx_version}/onnxruntime-linux-${onnx_arch}-${onnx_version}.tgz |\
-      ${__untar} &&\
-    install -D -m 0644 -t ${__prefix}/lib src/lib/* &&\
-    install -D -m 0644 -t ${__prefix}/include src/include/* &&\
+    ${__wget} ${nuget_stub}/${onnx_version}/microsoft.ml.onnxruntime.${onnx_version}.nupkg > src/ort.nupkg &&\
+    python3 -m zipfile -e src/ort.nupkg src &&\
+    onnx_lib="src/runtimes/linux-${onnx_arch}/native/libonnxruntime.so" &&\
+    install -D -m 0644 ${onnx_lib} ${__prefix}/lib/libonnxruntime.so.${onnx_version} &&\
+    install -D -m 0644 ${onnx_lib} ${__prefix}/lib/libonnxruntime.so &&\
+    install -D -m 0644 -t ${__prefix}/include src/build/native/include/* &&\
     rm -rf src
 
 # Dependencies for LDMX-sw and/or the container environment
