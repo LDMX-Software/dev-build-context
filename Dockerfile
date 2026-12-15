@@ -72,8 +72,9 @@ RUN mkdir src &&\
 #   executable has been removed from Ubuntu 22.04.
 ###############################################################################
 LABEL lhapdf.version="6.5.5"
+# CERN LCG mirror, hepforge downloads are behind a bot check
 RUN mkdir src &&\
-    ${__wget} https://lhapdf.hepforge.org/downloads/?f=LHAPDF-6.5.5.tar.gz |\
+    ${__wget} https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/LHAPDF-6.5.5.tar.gz |\
       ${__untar} &&\
     cd src &&\
     CC=gcc-13 CXX=g++-13 ./configure --disable-python --prefix=${__prefix} &&\
@@ -186,7 +187,7 @@ ENV CLING_STANDARD_PCH=none
 # Assumptions
 #  - GEANT4 defined to be a release of geant4 or LDMX's fork of geant4
 ###############################################################################
-ENV GEANT4=LDMX.10.2.3_v0.6
+ENV GEANT4=LDMX.11.4.3_v1
 ENV G4DATADIR="${__prefix}/share/geant4/data"
 LABEL geant4.version="${GEANT4}"
 RUN __owner="geant4" &&\
@@ -200,28 +201,26 @@ RUN __owner="geant4" &&\
         -DGEANT4_INSTALL_EXAMPLES=OFF \
         -DGEANT4_USE_OPENGL_X11=ON \
         -DGEANT4_USE_SYSTEM_ZLIB=ON \
+        -DGEANT4_BUILD_MULTITHREADED=OFF \
         -DCMAKE_INSTALL_PREFIX=${__prefix} \
-        -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-        -DCMAKE_C_COMPILER=gcc-13 \
-        -DCMAKE_CXX_COMPILER=g++-13 \
         -B src/build \
         -S src \
         &&\
     cmake --build src/build --target install -j$NPROC &&\
     rm -rf src 
 
-ENV G4NEUTRONHPDATA="${G4DATADIR}/G4NDL4.5"
-ENV G4LEDATA="${G4DATADIR}/G4EMLOW6.48"
-ENV G4LEVELGAMMADATA="${G4DATADIR}/PhotonEvaporation3.2"
-ENV G4RADIOACTIVEDATA="${G4DATADIR}/RadioactiveDecay4.3.2"
-ENV G4PARTICLEXSDATA="${G4DATADIR}/G4PARTICLEXS3.1.1"
+ENV G4NEUTRONHPDATA="${G4DATADIR}/G4NDL4.7.1"
+ENV G4LEDATA="${G4DATADIR}/G4EMLOW8.8"
+ENV G4LEVELGAMMADATA="${G4DATADIR}/PhotonEvaporation6.1.2"
+ENV G4RADIOACTIVEDATA="${G4DATADIR}/RadioactiveDecay6.1.2"
+ENV G4PARTICLEXSDATA="${G4DATADIR}/G4PARTICLEXS4.2"
 ENV G4PIIDATA="${G4DATADIR}/G4PII1.3"
-ENV G4REALSURFACEDATA="${G4DATADIR}/RealSurface1.0"
-ENV G4SAIDXSDATA="${G4DATADIR}/G4SAIDDATA1.1"
-ENV G4ABLADATA="${G4DATADIR}/G4ABLA3.0"
-ENV G4INCLDATA="${G4DATADIR}/G4INCL1.0"
-ENV G4ENSDFSTATEDATA="${G4DATADIR}/G4ENSDFSTATE1.2.3"
-ENV G4NEUTRONXSDATA="${G4DATADIR}/G4NEUTRONXS1.4"
+ENV G4REALSURFACEDATA="${G4DATADIR}/RealSurface2.2"
+ENV G4SAIDXSDATA="${G4DATADIR}/G4SAIDDATA2.0"
+ENV G4ABLADATA="${G4DATADIR}/G4ABLA3.3"
+ENV G4INCLDATA="${G4DATADIR}/G4INCL1.3"
+ENV G4ENSDFSTATEDATA="${G4DATADIR}/G4ENSDFSTATE3.0"
+ENV G4CHANNELINGDATA="${G4DATADIR}/G4CHANNELING2.0"
 
 ################################################################################
 # Install Eigen headers into container
