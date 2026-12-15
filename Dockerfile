@@ -72,8 +72,9 @@ RUN mkdir src &&\
 #   executable has been removed from Ubuntu 22.04.
 ###############################################################################
 LABEL lhapdf.version="6.5.5"
+# CERN LCG mirror, hepforge downloads are behind a bot check
 RUN mkdir src &&\
-    ${__wget} https://lhapdf.hepforge.org/downloads/?f=LHAPDF-6.5.5.tar.gz |\
+    ${__wget} https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/LHAPDF-6.5.5.tar.gz |\
       ${__untar} &&\
     cd src &&\
     CC=gcc-13 CXX=g++-13 ./configure --disable-python --prefix=${__prefix} &&\
